@@ -34,8 +34,8 @@
 
 ## Версии приложения
 
-В проекте **две версии** с общей моделью (`Shape`, `Rectangle`, `Circle`,
-`Triangle`):
+В проекте **две версии** с общей моделью (Shape, Rectangle, Circle,
+Triangle):
 
 ```text
 | Версия            | Точка входа                       | Интерфейс      |
@@ -50,7 +50,7 @@
 ## Технологии
 
 - **Java 17+** (проверить: `java -version`)
-- **JavaFX 17+** (GUI) — скачать: [openjfx.io](https://openjfx.io)
+- **JavaFX 27** (GUI) — скачать: [openjfx.io](https://openjfx.io)
 - **JUnit 5** (тесты)
 - **Eclipse IDE** (среда разработки)
 
@@ -58,16 +58,16 @@
 
 ### Требования
 
-- JDK 17+
-- JavaFX SDK 17+ (скачать с openjfx.io)
+- JDK 27
+- JavaFX SDK 27 (скачать с openjfx.io)
 
 ### Настройка в Eclipse
 
 1. Скачайте JavaFX SDK и распакуйте в папку **без пробелов и кириллицы**
-   (например, C:\javafx-sdk-17).
+   (например, C:\javafx-sdk-27).
 2. В Eclipse: правой кнопкой по проекту → **Build Path → Configure Build Path**.
 3. Вкладка **Libraries** → **Add External JARs** → выберите все .jar
-   из папки C:\javafx-sdk-17\lib.
+   из папки C:\javafx-sdk-27\lib.
 4. **Apply and Close**.
 
 ### Запуск
@@ -75,7 +75,7 @@
 1. Откройте App.java → **Run As → Java Application**.
 2. Если ошибка `JavaFX runtime components are missing`:
    - **Run → Run Configurations → Arguments**
-   - В **VM arguments** добавьте: --module-path "C:\javafx-sdk-17\lib(ваш путь до папки lib)" --add-modules javafx.controls,javafx.fxml
+   - В **VM arguments** добавьте: --module-path "C:\javafx-sdk-27\lib(ваш путь до папки lib)" --add-modules javafx.controls,javafx.fxml
    - **Apply → Run**.
 
 ## Запуск консольной версии (CLI)
@@ -153,15 +153,45 @@ public class LauncherConsole {
 Введите длину прямоугольника a: 10
 ```
 
-## Структура проекта
+## Итоговая сборка (Артефакты)
+
+В корне проекта находятся готовые к запуску файлы.
+
+### 1. Запуск EXE-версии (БЕЗ установки Java)
+
+1. Перейдите в папку `RectangleCalculator`.
+2. Запустите файл `RectangleCalculator.exe` двойным кликом.
+3. _Java на компьютере не требуется, так как JVM встроена в папку сборки с помощью утилиты `jpackage`._
+
+### 2. Запуск JAR-версии (требуется Java 27)
+
+Если на компьютере установлена Java, вы можете запустить программу через консоль:
 
 ```bash
-src/
-main/java/ru/oivt/rectanglecli/
-App.java # Точка входа
-model/ # Класс Rectangle (математика и данные)
-ui/ # ConsoleUI (ввод/вывод, меню)
-util/ # InputUtils (валидация ввода)
+java -jar RectangleCalculator.jar
+```
+
+## 📁 Структура проекта
+
+```text
+rectangle-cli-eclipse/
+├── src/                             # Исходный код
+│   ├── main/java/ru/oivt/rectanglecli/
+│   │   ├── App.java                 # Точка входа (запускает GUI)
+│   │   ├── model/                   # Классы фигур (Shape, Rectangle, Circle, Triangle)
+│   │   ├── ui/                      # Интерфейсы (ConsoleUI, MainApp)
+│   │   └── util/                    # Утилиты (InputUtils, HistoryManager)
+│   └── test/java/ru/oivt/rectanglecli/
+│       └── model/                   # Unit-тесты (JUnit 5)
+│
+├── RectangleCalculator/             # Готовая EXE-версия (со встроенной JVM)
+│   ├── RectangleCalculator.exe      # Запускной файл (двойной клик)
+│   ├── app/                         # Внутренние файлы приложения
+│   └── runtime/                     # Встроенная среда Java
+│
+├── RectangleCalculator.jar          # Готовая JAR-версия (требует Java 17+)
+├── README.md                        # Документация
+└── .gitignore                       # Исключения для Git
 ```
 
 ## Автор
